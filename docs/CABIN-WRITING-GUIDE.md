@@ -353,22 +353,19 @@ same cabin builds on Linux and macOS. When the stage is missing, the `deps`
 task stops on a precondition pointing at `cabin setup` instead of failing
 later inside `docker build`.
 
-The greywall binary is staged per architecture. The `deps` task copies the
-slot matching the image platform: your host architecture by default, or the
-`GREYWALL_ARCH` var declared in your cabin's root Taskfile when you build for
-another platform:
+The greywall binary is staged per architecture. The `deps` task copies every
+staged slot into `.deps/host-deps/`, and the image's install step picks the
+slot matching the image arch — a cross-arch build needs nothing but the
+compose `platform:` field of the agent service (`platform: linux/amd64`):
+the selection happens inside the image, where the arch is knowable, never
+on the host (uname reports the kernel arch, wrong for cross-arch images).
 
-```yaml
-vars:
-  GREYWALL_ARCH: amd64
-```
-
-A cross-arch cabin pairs this with the compose `platform:` field of the agent
-service (`platform: linux/amd64`), so the image build and the copied slot
-agree. On an arm64 macOS host both slots are staged by default — Rosetta
-runs amd64 cabins there; on a dual-arch Linux host, stage both explicitly:
-`cabin setup --var AI_CABIN_GREYWALL_ARCHES=amd64,arm64`. See the README's
-Host deps section for the staging knobs.
+The stage must hold the arch the image will ask for: an arm64 macOS host
+stages both slots by default (Rosetta runs amd64 cabins there), and a
+dual-arch Linux host stages both explicitly with
+`cabin setup --var AI_CABIN_GREYWALL_ARCHES=amd64,arm64`. A missing slot
+fails the build with the staging command to run. See the README's Host
+deps section for the staging knobs.
 
 ---
 

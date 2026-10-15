@@ -273,7 +273,10 @@ Cabin images embed two artifacts the CLI cannot ship: the greywall sandbox
 binary and the greyproxy CA certificate. `cabin setup` stages them under
 `$XDG_STATE_HOME/ai-cabin/host-deps/` — one greywall per arch slot (`amd64/`,
 `arm64/`) plus `greyproxy-ca.crt` — and every cabin `deps` task copies them
-into `.deps/` at build time. The stage is a hand-editable cache: a patched
+into `.deps/host-deps/`. The image build installs the greywall slot
+matching the image arch (detected inside the image, never from the host), so
+a cross-arch cabin needs only the compose `platform:` field. The stage is a
+hand-editable cache: a patched
 greywall placed there by hand is used as-is by every build, until the next
 `cabin setup` re-stages the slots it resolves from the host.
 

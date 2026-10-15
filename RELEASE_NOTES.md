@@ -35,9 +35,10 @@ release time.
   - `AI_CABIN_GREYWALL_ARCHES` picks the slots to stage — the host arch by
     default, plus amd64 on an arm64 macOS host (Rosetta runs amd64 cabins);
     a dual-arch Linux host stages both with
-    `cabin setup --var AI_CABIN_GREYWALL_ARCHES=amd64,arm64`. A cross-arch
-    cabin selects its slot with the `GREYWALL_ARCH` Taskfile var (paired
-    with the compose `platform:`).
+    `cabin setup --var AI_CABIN_GREYWALL_ARCHES=amd64,arm64`. The image
+    build installs the greywall slot matching the image arch (detected
+    inside the image, never from the host), so a cross-arch cabin needs
+    only the compose `platform:`.
   - The stage is hand-editable: a patched greywall dropped in a slot is used
     by every build until the next `cabin setup` re-stages the slots it
     resolves.

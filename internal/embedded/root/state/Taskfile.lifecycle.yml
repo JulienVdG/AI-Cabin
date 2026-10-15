@@ -11,8 +11,6 @@ version: '3'
 
 vars:
   HOST_DEPS: "${XDG_STATE_HOME:-$HOME/.local/state}/ai-cabin/host-deps"
-  GREYWALL_ARCH:
-    sh: 'a=$(uname -m); case "$a" in x86_64|amd64) echo amd64;; aarch64|arm64) echo arm64;; *) echo $a;; esac'
 
 env:
   GREYWALL_PROFILE:
@@ -48,14 +46,14 @@ tasks:
   deps:
     desc: Materialize .deps/ from active bundles (CLI) + copy staged host deps
     preconditions:
-      - sh: 'test -f "{{.HOST_DEPS}}/{{.GREYWALL_ARCH}}/greywall"'
-        msg: "greywall ({{.GREYWALL_ARCH}}) not staged: run `cabin setup` first"
+      - sh: 'ls -d "{{.HOST_DEPS}}"/*/greywall >/dev/null 2>&1'
+        msg: "no greywall slot staged: run `cabin setup` first"
       - sh: 'test -f "{{.HOST_DEPS}}/greyproxy-ca.crt"'
         msg: "greyproxy CA not staged: run `cabin setup` first"
     cmds:
       - $AI_CABIN_CMD internal deps
-      - cp "{{.HOST_DEPS}}/{{.GREYWALL_ARCH}}/greywall" .deps/greywall
-      - cp "{{.HOST_DEPS}}/greyproxy-ca.crt" .deps/greyproxy-ca.crt
+      - mkdir -p .deps/host-deps
+      - cp -R "{{.HOST_DEPS}}/." .deps/host-deps/
 
   docker-build:
     desc: Build the cabin image
