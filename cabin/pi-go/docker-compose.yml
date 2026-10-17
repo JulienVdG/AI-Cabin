@@ -28,7 +28,7 @@ services:
       - SCW_PROJECT_ID=${SCW_PROJECT_ID}
       # Disable Pi.dev telemetry and version checks
       - PI_SKIP_VERSION_CHECK=1
-      - PI_OFFLINE=0
+      - PI_TELEMETRY=0
       # go
       - GOPATH=${CONTAINER_HOME}/go
       # Greywall profile list (resolved host-side from active bundles) and

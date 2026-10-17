@@ -10,6 +10,10 @@ release time.
 
 ## Unreleased
 
+### Changes
+
+- **pi agent disables telemetry without disabling network checks.** `pi-go` now sets `PI_TELEMETRY=0` (replacing `PI_OFFLINE=0`) so telemetry is off while network checks remain active; version checks stay disabled via `PI_SKIP_VERSION_CHECK=1`.
+
 ## v1.6.0
 
 ### Breaking changes
