@@ -43,6 +43,10 @@ release time.
     by every build until the next `cabin setup` re-stages the slots it
     resolves.
 
+### Fixes
+
+- `.bash_history` writable from `greyshell`.
+
 ## v1.5.0
 
 ### Breaking changes

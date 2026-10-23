@@ -7,6 +7,7 @@
     ],
     "allowWrite": [
       ".",
+      "~/.bash_history",
       "~/desk"
     ],
     "denyRead": [
