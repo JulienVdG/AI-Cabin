@@ -153,11 +153,9 @@ func resolveTargetCabin() (string, error) {
 // by --cabin / current-cabin (resolveTargetCabin), not a positional arg.
 // The `docker-` prefix avoids collision with cabin-owned targets: task errors
 // on a flatten include with a duplicate name, so the cabin owns setup/deps/agent
-// targets and the lifecycle owns the docker-* names. needRelpath selects
-// whether the host CWD sub-path is injected (shell/greyshell drop the user
-// into the container) or skipped (up/down/build/logs/restart
-// are container-level actions with no CWD to propagate).
-func lifecycleWrapper(name, target, short string, needRelpath bool) *cobra.Command {
+// targets and the lifecycle owns the docker-* names. These are container-level
+// actions (up/down/build/logs/restart).
+func lifecycleWrapper(name, target, short string) *cobra.Command {
 	return &cobra.Command{
 		Use:   name,
 		Short: short,
@@ -168,11 +166,41 @@ func lifecycleWrapper(name, target, short string, needRelpath bool) *cobra.Comma
 				exitOnRunError(os.Stderr, cabinName, err)
 				return
 			}
-			if err := runCabinTask(cmd.Context(), cabinName, target, nil, needRelpath, os.Stdout, os.Stderr); err != nil {
+			if err := runCabinTask(cmd.Context(), cabinName, target, nil, false, os.Stdout, os.Stderr); err != nil {
 				exitOnRunError(os.Stderr, cabinName, err)
 			}
 		},
 	}
+}
+
+// shellWrapper builds a `cabin <cmd>` command that opens a shell in the agent
+// container (shell, greyshell), shadows the caller CWD inside it, and forwards
+// trailing args to the container command as {{.CLI_ARGS}} (`-c <cmd>` is
+// a shorthand for `-- -c <cmd>`).
+func shellWrapper(name, target, short string) *cobra.Command {
+	var command string
+	cmd := &cobra.Command{
+		Use:   name + " [-c cmd] [--] [args...]",
+		Short: short,
+		Args:  cobra.ArbitraryArgs,
+		Run: func(cmd *cobra.Command, args []string) {
+			cabinName, err := resolveTargetCabin()
+			if err != nil {
+				exitOnRunError(os.Stderr, cabinName, err)
+				return
+			}
+			rawArgs := args
+			if cmd.Flags().Changed("command") {
+				rawArgs = append([]string{"-c", command}, args...)
+			}
+			if err := runCabinTask(cmd.Context(), cabinName, target, rawArgs, true, os.Stdout, os.Stderr); err != nil {
+				exitOnRunError(os.Stderr, cabinName, err)
+			}
+		},
+	}
+	cmd.Flags().StringVarP(&command, "command", "c", "", "command to run in the container (same as -- -c <cmd>)")
+	cmd.Flags().SetInterspersed(false)
+	return cmd
 }
 
 // composeCmd passes raw args to docker compose in the target cabin,
@@ -216,12 +244,12 @@ func init() {
 	rootCmd.AddCommand(composeCmd)
 
 	rootCmd.AddCommand(
-		lifecycleWrapper("up", "docker-up", "Start the cabin in background", false),
-		lifecycleWrapper("down", "docker-down", "Stop the cabin", false),
-		lifecycleWrapper("build", "docker-build", "Build the cabin image", false),
-		lifecycleWrapper("shell", "docker-shell", "Get a bash shell inside the running agent container", true),
-		lifecycleWrapper("greyshell", "docker-greyshell", "Get a greywall sandboxed shell inside the agent container", true),
-		lifecycleWrapper("logs", "docker-logs", "Follow agent container logs", false),
-		lifecycleWrapper("restart", "docker-restart", "Restart the agent container", false),
+		lifecycleWrapper("up", "docker-up", "Start the cabin in background"),
+		lifecycleWrapper("down", "docker-down", "Stop the cabin"),
+		lifecycleWrapper("build", "docker-build", "Build the cabin image"),
+		shellWrapper("shell", "docker-shell", "Get a bash shell inside the running agent container"),
+		shellWrapper("greyshell", "docker-greyshell", "Get a greywall sandboxed shell inside the agent container"),
+		lifecycleWrapper("logs", "docker-logs", "Follow agent container logs"),
+		lifecycleWrapper("restart", "docker-restart", "Restart the agent container"),
 	)
 }

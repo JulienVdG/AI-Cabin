@@ -149,6 +149,10 @@ func TestState(t *testing.T) {
 	} {
 		assert.Contains(t, content, task, "lifecycle Taskfile missing the %q target", task)
 	}
+
+	// docker-shell and docker-greyshell forward the wrapper's raw args.
+	assert.Contains(t, content, "bash {{.CLI_ARGS}}", "docker-shell must forward CLI args")
+	assert.Contains(t, content, "greybash {{.CLI_ARGS}}", "docker-greyshell must forward CLI args")
 }
 
 // expectedDesks is the public contract for the embedded desk skeletons. The

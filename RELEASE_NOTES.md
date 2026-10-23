@@ -24,6 +24,12 @@ release time.
 
 ### Changes
 
+- **`cabin shell` / `cabin greyshell` forward args to the container shell.**
+  `cabin greyshell -c 'echo toto'` runs a one-off command in the greywall
+  sandbox (same for `cabin shell` in the plain container). `-c/--command` is
+  a shorthand for `-- -c <cmd>`; any other shell flag passes through after
+  `--` (`cabin greyshell -- -xc '<cmd>'`).
+
 - **Host deps staging is cross-platform and per-arch.** The stage holds one
   greywall per architecture slot (`amd64/`, `arm64/`) plus the certificate.
   `cabin setup` stages each slot from the host binary when it is a linux ELF

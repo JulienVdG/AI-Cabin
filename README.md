@@ -187,8 +187,12 @@ cabin task opencode                  # run the agent terminal UI (TUI)
 **Sandboxed shell** (within a running cabin):
 
 ```bash
-cabin greyshell
+cabin greyshell                      # interactive shell in the greywall sandbox
+cabin greyshell -c 'echo toto'       # run a one-off command (shorthand for -- -c)
+cabin greyshell -- -xc 'echo toto'   # pass any other shell flag verbatim
 ```
+
+`-c/--command` is the only flag `cabin greyshell` reads itself; any other shell flag goes after `--`. `cabin shell` behaves the same, inside the plain container.
 
 ---
 
@@ -360,8 +364,8 @@ The cabin commands below operate on the current cabin; pass `--cabin <name>` (be
 - `cabin down` — stop the current cabin
 - `cabin restart` — restart the current cabin's container
 - `cabin logs` — follow the current cabin's logs
-- `cabin shell` — get a bash shell inside the current cabin's container
-- `cabin greyshell` — get a greywall-sandboxed shell in the current cabin
+- `cabin shell` — get a bash shell inside the current cabin's container (`-c '<cmd>'` runs a one-off command)
+- `cabin greyshell` — get a greywall-sandboxed shell in the current cabin (`-c '<cmd>'` for a one-off command, other shell flags after `--`)
 - `cabin compose <args...>` — run an arbitrary `docker compose` command in the current cabin's directory
 - `cabin ps` — list agent containers across cabins (`-a` for all, including stopped)
 
