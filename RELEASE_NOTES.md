@@ -14,6 +14,8 @@ release time.
 
 - **pi agent disables telemetry without disabling network checks.** `pi-go` now sets `PI_TELEMETRY=0` (replacing `PI_OFFLINE=0`) so telemetry is off while network checks remain active; version checks stay disabled via `PI_SKIP_VERSION_CHECK=1`.
 
+- **Runtime includes for `.tmpl` fragments (`include`, `includeDir`, `includePattern`).** A fragment assembles multi-file content at render time from a self-describing shell: `include` renders one sibling file, `includeDir` ranges over every `.tmpl` in a directory, and `includePattern` matches files against a regex over basenames (a named `key` group, group 1, or the stem becomes the output key). Includes resolve at runtime against the merged fragment FS, so a layer can override a single provider file without touching the shell.
+
 ## v1.6.0
 
 ### Breaking changes

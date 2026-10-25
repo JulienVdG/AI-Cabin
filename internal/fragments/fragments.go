@@ -549,7 +549,7 @@ func (m *Materializer) renderFragment(srcPath, dstPath string, attrs map[string]
 		return fmt.Errorf("render %q -> %q: %w", srcPath, dstPath, err)
 	}
 	defer w.Close()
-	if err := render.Execute(tmpl, m.vars, attrs, w); err != nil {
+	if err := tmpl.Execute(m.vars, attrs, w); err != nil {
 		return fmt.Errorf("render %q -> %q: %w", srcPath, dstPath, err)
 	}
 	return nil
