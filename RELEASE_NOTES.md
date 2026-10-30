@@ -17,6 +17,7 @@ release time.
 - **Runtime includes for `.tmpl` fragments (`include`, `includeDir`, `includePattern`).** A fragment assembles multi-file content at render time from a self-describing shell: `include` renders one sibling file, `includeDir` ranges over every `.tmpl` in a directory, and `includePattern` matches files against a regex over basenames (a named `key` group, group 1, or the stem becomes the output key). Includes resolve at runtime against the merged fragment FS, so a layer can override a single provider file without touching the shell.
 
 - **agent-pi `models.json` is a shell over per-provider files.** The `models.json` fragment now ranges over `provider-*.json.tmpl` files (one file per provider) and assembles them into `{"providers": {…}}` at render time. Add or replace a provider by dropping a `provider-<name>.json.tmpl` file — no shell edits. Rendered provider content is trimmed of surrounding whitespace, so multi-provider JSON is formatted cleanly (separator comma on the correct line, no stray blank lines).
+- **Scaleway provider: updated model list.** Added models and updated specs and costs for the Scaleway provider.
 
 ## v1.6.0
 
