@@ -4,7 +4,7 @@ services:
       context: .
       dockerfile: pi.Dockerfile
       args:
-        - PI_VERSION=v1.1.0
+        - PI_VERSION=${PI_VERSION:-v1.8.0}
     image: pi-go
     hostname: pi-go
     stdin_open: true
@@ -26,9 +26,8 @@ services:
       - CONTAINER_WORKDIR=${CONTAINER_WORKDIR:-${AI_CABIN_WORKDIR}}
       # SCW_PROJECT_ID from env (greyproxy injects SCW_SECRET_KEY)
       - SCW_PROJECT_ID=${SCW_PROJECT_ID}
-      # Disable Pi.dev telemetry and version checks
+      # Disable Pi.dev version checks
       - PI_SKIP_VERSION_CHECK=1
-      - PI_TELEMETRY=0
       # go
       - GOPATH=${CONTAINER_HOME}/go
       # Greywall profile list (resolved host-side from active bundles) and

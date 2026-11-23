@@ -2,7 +2,7 @@
 FROM golang:1.26-trixie
 
 # Define the version as an argument.
-ARG PI_VERSION=v1.1.0
+ARG PI_VERSION=v1.8.0
 
 # Install tools, including bash-completion.
 RUN apt-get update && apt-get install -y \
@@ -22,6 +22,9 @@ RUN apt-get update && apt-get install -y \
 COPY .deps/ /opt/ai-cabin-deps/
 RUN /bin/sh /opt/ai-cabin-deps/install.sh \
  && rm -rf /opt/ai-cabin-deps
+
+# pi update must not replace the cabin-managed binary (pinned via PI_VERSION).
+ENV PI_SELF_UPDATE_COMMAND=false
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
 

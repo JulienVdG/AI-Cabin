@@ -5,7 +5,7 @@ USER root
 
 ARG OPENCODE_VERSION=1.18.35
 # Define the agent version as a build argument
-ARG PI_VERSION=v1.1.0
+ARG PI_VERSION=v1.8.0
 
 # Install all required packages in one step
 RUN apt-get update && apt-get install -y \

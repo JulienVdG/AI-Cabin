@@ -10,6 +10,12 @@ release time.
 
 ## Unreleased
 
+- **pi agent updated to v1.8.0.** The pi-go cabin and the embedded agent-pi fragment build pi v1.8.0 (was v1.1.0); the release line fixes the 300-second request-timeout wall seen on v1.1.0 (undici 8.12.4, stream timeouts only apply while waiting for response headers), retries connection resets instead of failing the turn, and stops keeping every loaded skill's full SKILL.md in memory. Override at build time with `PI_VERSION=<tag> docker compose build`; the compose build arg falls back to v1.8.0.
+
+- **pi self-update is disabled inside the cabin.** `pi update` in the container now runs `false` (`selfUpdateCommand` in the agent's `settings.json`, mirrored by `PI_SELF_UPDATE_COMMAND=false` baked into the image env) so it cannot replace the cabin-managed binary. To update pi, bump `PI_VERSION` and rebuild the cabin.
+
+- **pi telemetry config dropped.** pi 1.7.0 removed telemetry reporting upstream; the cabin no longer sets `enableInstallTelemetry` in the agent `settings.json` nor `PI_TELEMETRY` in the compose env. A stale `enableInstallTelemetry` key in an already-rendered `settings.json` is ignored by pi and safe to delete.
+
 ## v1.7.0
 
 ### Changes

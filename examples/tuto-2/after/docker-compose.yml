@@ -62,9 +62,8 @@ services:
       # Greywall profile + per-wrapper extras (pass-through from the task env)
       - GREYWALL_PROFILE
       - GREYWALL_ARGS
-      # Disable Pi.dev telemetry and version checks
+      # Disable Pi.dev version checks
       - PI_SKIP_VERSION_CHECK=1
-      - PI_TELEMETRY=0
       # Git agent name and email (consumed by the git-agent entrypoint hook)
       - GIT_AGENT_NAME=${GIT_AGENT_NAME:-AI Agent}
       - GIT_AGENT_EMAIL=${GIT_AGENT_EMAIL:-ai-agent@vdg.name}

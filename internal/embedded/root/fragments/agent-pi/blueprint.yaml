@@ -1,14 +1,15 @@
 args: |
   # Define the agent version as a build argument
-  ARG PI_VERSION=v1.1.0
+  ARG PI_VERSION=v1.8.0
 dockerfile: |
   # Agent pi: pi-dev session + ripgrep + fd (install.d/50-pi reads PI_VERSION)
+  # pi update must not replace the cabin-managed binary (pinned above).
+  ENV PI_SELF_UPDATE_COMMAND=false
   RUN mkdir -p .pi/agent
 compose:
   environment:
-    # Disable Pi.dev telemetry and version checks
+    # Disable Pi.dev version checks
     - PI_SKIP_VERSION_CHECK=1
-    - PI_TELEMETRY=0
   volumes:
     # Pi.dev sessions, config, extensions
     - ${AI_CABIN_HOME}/.pi:${CONTAINER_HOME}/.pi:rw
@@ -34,7 +35,8 @@ help: |
   agent-pi installs the pi agent (pi binary + ripgrep + fd) via the 50-pi
   install step, reading PI_VERSION from the build env (declare the ARG above
   the install step — the assembly engine places args before the apt RUN). The
-  compose env disables pi telemetry/version checks. The host SCW_PROJECT_ID is
+  compose env disables pi version checks; the image ENV keeps pi self-update
+  off. The host SCW_PROJECT_ID is
   baked into the models.json baseUrl at install by the setup template (not
   passed as a runtime env); the mounts carry pi sessions/config and the desk
   skills. Its Taskfile contribution adds the setup cmds, the pi run target and
