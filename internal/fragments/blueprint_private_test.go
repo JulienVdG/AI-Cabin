@@ -8,6 +8,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"github.com/JulienVdG/AI-Cabin/internal/cabin"
+	"github.com/JulienVdG/AI-Cabin/internal/unionfs"
 )
 
 // TestResolveBlueprints covers the blueprint facet resolution: a bundle
@@ -127,8 +128,9 @@ taskfile:
 	})
 }
 
-// TestVerbatimList covers the verbatim args/dockerfile line-list reader:
-// a missing key returns nil, a scalar block goes through splitLines
+// TestVerbatimList covers the verbatim line-list reader (args/dockerfile).
+//
+// A missing key returns nil, a scalar block goes through splitLines
 // (outer blank lines stripped, inner blanks kept), a sequence node collects
 // the values, and any other node kind returns nil.
 func TestVerbatimList(t *testing.T) {
@@ -181,4 +183,88 @@ func parseRootNode(t *testing.T, s string) *yaml.Node {
 		t.Fatalf("parse %q: %v", s, err)
 	}
 	return n.Content[0]
+}
+
+// TestReadHelp covers the help scalar read: a multi-line block scalar, an
+// absent manifest (empty, no error), a manifest without a help key (empty,
+// no error), a template-action manifest (actions rendered with empty attrs,
+// help survives), and a malformed manifest (error).
+func TestReadHelp(t *testing.T) {
+	merged := fstest.MapFS{
+		"base/blueprint.yaml": {Data: []byte("help: |\n  base help line one\n  base help line two\n")},
+		"go/blueprint.yaml":   {Data: []byte("apt: [go]\n")},
+		"agent-x/blueprint.yaml": {Data: []byte(
+			"{" + "<- $web := or (eq (lower .web) \"cmd\") (eq (lower .web) \"true\") ->}" + "\n" +
+				"args: |\n  ARG X=1\n" +
+				"help: |\n  Agent x installs the agent.\n")},
+		"broken/blueprint.yaml": {Data: []byte("not: [valid: yaml: [[")},
+	}
+
+	t.Run("present multi-line help", func(t *testing.T) {
+		got, err := ReadHelp(merged, "base", nil)
+		if err != nil {
+			t.Fatalf("ReadHelp(base) = %q, %v; want no error", got, err)
+		}
+		want := "base help line one\nbase help line two\n"
+		if got != want {
+			t.Errorf("ReadHelp(base) = %q, want %q", got, want)
+		}
+	})
+
+	t.Run("absent manifest", func(t *testing.T) {
+		got, err := ReadHelp(merged, "port-forward", nil)
+		if got != "" || err != nil {
+			t.Errorf("ReadHelp(port-forward) = %q, %v; want empty string, no error", got, err)
+		}
+	})
+
+	t.Run("manifest without help key", func(t *testing.T) {
+		got, err := ReadHelp(merged, "go", nil)
+		if got != "" || err != nil {
+			t.Errorf("ReadHelp(go) = %q, %v; want empty string, no error", got, err)
+		}
+	})
+
+	t.Run("renders template actions, help survives", func(t *testing.T) {
+		got, err := ReadHelp(merged, "agent-x", nil)
+		if err != nil {
+			t.Fatalf("ReadHelp(agent-x) = %q, %v; want no error", got, err)
+		}
+		want := "Agent x installs the agent.\n"
+		if got != want {
+			t.Errorf("ReadHelp(agent-x) = %q, want %q", got, want)
+		}
+	})
+
+	t.Run("malformed manifest", func(t *testing.T) {
+		got, err := ReadHelp(merged, "broken", nil)
+		if err == nil {
+			t.Fatalf("ReadHelp(broken) = %q, no error; want error", got)
+		}
+	})
+}
+
+// TestCatalogNames covers bundle enumeration over a merged fallback chain.
+//
+// Every layer root directory appears once, sorted, with no duplication when
+// a higher layer shadows an embedded bundle.
+func TestCatalogNames(t *testing.T) {
+	merged := unionfs.New(
+		fstest.MapFS{
+			"custom/deps.yaml": &fstest.MapFile{Data: []byte("mirror: deps/\n")},
+			"base/deps.yaml":   &fstest.MapFile{Data: []byte("mirror: deps/\n")},
+		},
+		fstest.MapFS{
+			"base/blueprint.yaml": {Data: []byte("help: |\n  base help\n")},
+			"go/blueprint.yaml":   {Data: []byte("help: |\n  go help\n")},
+		},
+	)
+	got, err := CatalogNames(merged)
+	if err != nil {
+		t.Fatalf("CatalogNames = %v, want no error", err)
+	}
+	want := []string{"base", "custom", "go"}
+	if !slices.Equal(got, want) {
+		t.Errorf("CatalogNames = %v, want %v", got, want)
+	}
 }

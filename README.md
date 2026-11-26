@@ -453,6 +453,8 @@ Assembles a new cabin (Dockerfile + compose + Taskfile) from blueprints without 
 
 Both accept `--agents pi,opencode` and `--features git-agent,go`, including inline attrs mirroring the header syntax: `--agents 'opencode: {web: cmd}'` starts the opencode web UI (off by default), `--features 'port-forward: {port: 5432, host: postgres}'` forwards a service.
 
+The fragment override layer (`<cabin>/fragments/`) shadows the embedded fragments file-by-file (first-wins): `cabin authoring fragments materialize <path>` copies the active bundles' fragments there for editing, `diff` shows what diverges from the embedded layer, and `prune` removes the redundant files ([docs/fragments.md](docs/fragments.md)).
+
 ### Profile Variables
 
 The cabin reads its configuration from a **profile** (selected with `--profile`, defaulting to the active profile, initially `default`). Set variables per profile with `cabin profile set [...]` and view them with `cabin profile show`. The essential ones:

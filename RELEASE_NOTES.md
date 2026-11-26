@@ -16,6 +16,26 @@ release time.
 
 - **pi telemetry config dropped.** pi 1.7.0 removed telemetry reporting upstream; the cabin no longer sets `enableInstallTelemetry` in the agent `settings.json` nor `PI_TELEMETRY` in the compose env. A stale `enableInstallTelemetry` key in an already-rendered `settings.json` is ignored by pi and safe to delete.
 
+- **Fragments authoring (`cabin authoring fragments`).** `<cabin>/fragments/`
+  is the cabin's local override layer for the embedded fragments: it shadows
+  them file-by-file (first-wins, same relative path), for the active bundles
+  (`header agents:/features:`).
+  - `materialize <cabin>` copies every fragment of the active bundles into
+    `<cabin>/fragments/` for in-place editing. Existing files are skipped so
+    edits survive re-runs; `--force` overwrites them.
+  - `list <cabin>` lists every bundle of the fragment fallback chain (layers
+    and embedded) with the help text of its `blueprint.yaml` and its enabled
+    state for the cabin (header `agents:/features:`); bundles without help
+    text are listed with a marker.
+  - `diff <cabin>` shows what differs from the embedded layer: a unified diff
+    of each differing file, the local-only files (survive pruning), and the
+    embedded files that stay in effect. Exit 0 when the layers are in sync,
+    1 otherwise (git-style). `--all` also lists the byte-identical files.
+  - `prune <cabin>` removes the files that have become byte-identical to the
+    embedded layer, plus the dirs that become empty (down to
+    `<cabin>/fragments/` itself). Only the genuine overrides survive.
+    `--dry-run` lists what would be removed.
+
 ## v1.7.0
 
 ### Changes
