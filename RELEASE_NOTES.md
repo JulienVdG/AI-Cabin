@@ -1,14 +1,8 @@
 # Release Notes
 
-Changes accumulated since the last release. Published as a versioned section at
-the next release. Until then, items live under **Unreleased**.
+## v1.8.0
 
-A **breaking change** is one that requires action from an existing user before
-they can keep using AI-Cabin as before (migration step, removed command, changed
-format). Add it here as soon as it lands so the upgrade guide is ready at
-release time.
-
-## Unreleased
+### Changes
 
 - **Go toolchain bumped to 1.27 across cabins and templates.** The Go cabins (pi-go, opencode-go) and `cabin authoring init` now default to the `golang:1.27-trixie` base image (`--image` still overrides), the embedded `go` feature installs Go 1.27.4 when opted in with `go: {install: true}` (the `version` attr still overrides), and the go_makefile/go_taskfile project skeletons generate a `go 1.27` `go.mod`. The AI-Cabin module itself now builds with Go 1.27.4.
 
