@@ -1,6 +1,6 @@
 module github.com/JulienVdG/AI-Cabin
 
-go 1.26.4
+go 1.27.4
 
 tool (
 	github.com/golangci/golangci-lint/cmd/golangci-lint

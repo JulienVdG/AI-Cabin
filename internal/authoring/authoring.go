@@ -27,7 +27,7 @@ import (
 // the Debian base assumption). The author adapts it to their project image
 // (via `--image`, the `ai-cabin: {authored_with: {image}}` record,
 // or by editing the assembled Dockerfile).
-const DefaultBaseImage = "golang:1.26-trixie"
+const DefaultBaseImage = "golang:1.27-trixie"
 
 // DefaultUser and DefaultHome are the container user and home the assembled
 // cabin ships, matching the reference cabins (pi-go / opencode-go).

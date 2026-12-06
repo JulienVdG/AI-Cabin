@@ -1,5 +1,5 @@
 # Using Debian Trixie for consistency with host.
-FROM golang:1.26-trixie
+FROM golang:1.27-trixie
 
 # Define the version as an argument.
 ARG PI_VERSION=v1.8.0

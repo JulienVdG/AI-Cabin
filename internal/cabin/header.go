@@ -35,7 +35,7 @@ type AICabinHeader struct {
 // base image (FROM), container user and container home. They are a record
 // of how the cabin was generated (kept so re-running authoring renders
 // the same choices), not runtime state. Empty fields fall back to the authoring
-// defaults (golang:1.26-trixie / ai_agent / /home/ai_agent).
+// defaults (golang:1.27-trixie / ai_agent / /home/ai_agent).
 type AuthoringParams struct {
 	Image string `yaml:"image"`
 	User  string `yaml:"user"`

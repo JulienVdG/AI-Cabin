@@ -24,6 +24,6 @@ help: |
 
       ai-cabin:
         features:
-          - go: {install: true, version: "1.26.3"}   # version optional
+          - go: {install: true, version: "1.27.4"}   # version optional
 
   Without the attr, the install step (install.d/50-go-toolchain.sh) is a no-op.

@@ -10,6 +10,8 @@ release time.
 
 ## Unreleased
 
+- **Go toolchain bumped to 1.27 across cabins and templates.** The Go cabins (pi-go, opencode-go) and `cabin authoring init` now default to the `golang:1.27-trixie` base image (`--image` still overrides), the embedded `go` feature installs Go 1.27.4 when opted in with `go: {install: true}` (the `version` attr still overrides), and the go_makefile/go_taskfile project skeletons generate a `go 1.27` `go.mod`. The AI-Cabin module itself now builds with Go 1.27.4.
+
 - **pi agent updated to v1.8.0.** The pi-go cabin and the embedded agent-pi fragment build pi v1.8.0 (was v1.1.0); the release line fixes the 300-second request-timeout wall seen on v1.1.0 (undici 8.12.4, stream timeouts only apply while waiting for response headers), retries connection resets instead of failing the turn, and stops keeping every loaded skill's full SKILL.md in memory. Override at build time with `PI_VERSION=<tag> docker compose build`; the compose build arg falls back to v1.8.0.
 
 - **pi self-update is disabled inside the cabin.** `pi update` in the container now runs `false` (`selfUpdateCommand` in the agent's `settings.json`, mirrored by `PI_SELF_UPDATE_COMMAND=false` baked into the image env) so it cannot replace the cabin-managed binary. To update pi, bump `PI_VERSION` and rebuild the cabin.

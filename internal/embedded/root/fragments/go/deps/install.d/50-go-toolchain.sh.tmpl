@@ -3,7 +3,7 @@ set -e
 
 # Install the Go toolchain when the go feature opts in via its attrs.
 {{if .install}}
-GO_VERSION="{{default "1.26.3" .version}}"
+GO_VERSION="{{default "1.27.4" .version}}"
 
 # Resolve the target architecture: go.dev ships linux-amd64/arm64 tarballs.
 case "$(uname -m)" in

@@ -65,7 +65,7 @@ ai-cabin:
     - opencode:
         web: cmd
   features:
-    - go: {install: true, version: "1.26.3"}
+    - go: {install: true, version: "1.27.4"}
 ```
 
 ### 4. Drop the `useradd` (the image already ships the user)

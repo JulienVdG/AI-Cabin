@@ -111,7 +111,7 @@ generated files.
 Beyond the agent/feature selection, assembly accepts project-level params that
 are baked into the generated files (see Step 4 for when to change them):
 
-- `--image <base>` — the base image `FROM` (default `golang:1.26-trixie`).
+- `--image <base>` — the base image `FROM` (default `golang:1.27-trixie`).
 - `--user <name>` and `--home <path>` — the container user and its home
   (defaults `ai_agent` / `/home/ai_agent`).
 
