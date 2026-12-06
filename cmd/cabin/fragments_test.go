@@ -138,7 +138,7 @@ func TestFragmentsList(t *testing.T) {
 		_, ok = lines["git-agent"]
 		require.True(t, ok, "git-agent should be unmarked")
 		require.Contains(t, got, "Base is always active")
-		require.Equal(t, 1, strings.Count(got, "  (no help available)"))
+		require.Equal(t, 0, strings.Count(got, "  (no help available)"))
 		positions := make(map[string]int)
 		order := []string{"agent-opencode", "agent-pi", "base", "git-agent", "go", "port-forward"}
 		for _, w := range order {

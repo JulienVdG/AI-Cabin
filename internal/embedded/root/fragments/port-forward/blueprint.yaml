@@ -1,0 +1,9 @@
+# port-forward bridges a service port to the agent's sandbox via socat so the
+# agent reaches the service on localhost.
+help: |
+  port-forward forwards a service port to the agent's sandbox via socat, so
+  the agent reaches the service on localhost (e.g. the Postgres service).
+  Add it via features with attrs:
+    - port-forward: {host: postgres, port: 5432}
+  The optional `listen` attr sets the local socket port (default: the target
+  port); one socat instance is started per forwarded port.
