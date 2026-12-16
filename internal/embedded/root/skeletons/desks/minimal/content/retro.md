@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Continuously improve the AI agent's behavior based on actual session experience. Run a short retrospective when the user asks for feedback.
+Continuously improve the AI agent's behavior based on actual session experience. Run a short retrospective when the user asks for a session retrospective.
 
 ## Process
 
@@ -21,9 +21,9 @@ Continuously improve the AI agent's behavior based on actual session experience.
 
 ### Propose updates (in priority order)
 
-1. `desk/AGENTS.md` — workflow rules, workspace constraints, gotchas.
-2. `desk/skills/` — new or updated skills for recurring patterns.
-3. Project documentation — `README.md`, `ARCHITECTURE.md`, `desk/*.md`.
+1. `~/desk/AGENTS.md` — workflow rules, shared workspace, gotchas.
+2. `~/desk/skills/` — new or updated skills for recurring patterns.
+3. Project documentation — `README.md`, `ARCHITECTURE.md`, `~/desk/*.md`.
 
 For each proposal, state the file, the change, and the rationale (one or two lines). Wait for explicit user approval before writing.
 

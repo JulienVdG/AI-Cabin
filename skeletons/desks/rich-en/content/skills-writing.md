@@ -4,12 +4,12 @@
 
 **A skill should REFERENCE documentation, not duplicate it.**
 
-- ✅ **DO**: Reference `desk/retro.md` for complete process
+- ✅ **DO**: Reference `~/desk/retro.md` for complete process
 - ❌ **DON'T**: Duplicate process steps in skill files
 
 **Rationale:**
 - Skills (`skills/*.md`) = AI-focused, quick reference
-- Rules (`desk/*.md`) = Human-readable, comprehensive
+- Rules (`~/desk/*.md`) = Human-readable, comprehensive
 
 **Benefit:** Single source of truth, easier maintenance, less duplication.
 
@@ -19,8 +19,8 @@
 
 **When referencing documentation, use section titles instead of line numbers.**
 
-- ✅ **DO**: "See `desk/DEVELOPMENT.md` section 'TDD Workflow'"
-- ❌ **DON'T**: "See `desk/DEVELOPMENT.md` line 305"
+- ✅ **DO**: "See `~/desk/retro.md` section 'Propose Updates'"
+- ❌ **DON'T**: "See `~/desk/retro.md` line 305"
 
 **Rationale:**
 - Line numbers change every time the file is edited
@@ -42,7 +42,7 @@ description: Short description [keyword1, keyword2, keyword3]
 license: MIT
 compatibility: opencode
 metadata:
-  source: desk/some-doc.md
+  source: ~/desk/some-doc.md
   related:
     - other-skill-1
     - other-skill-2
@@ -59,7 +59,7 @@ metadata:
 
 **Example:**
 ```yaml
-description: Session retrospective following desk/retro.md [feedback, session review, improvement, workflow, validation]
+description: Session retrospective following ~/desk/retro.md [feedback, session review, improvement, workflow, validation]
 ```
 
 ### 2. What I do (1-2 sentences)
@@ -67,7 +67,7 @@ description: Session retrospective following desk/retro.md [feedback, session re
 ```markdown
 ## What I do
 
-I [action] following the process in **desk/some-doc.md**.
+I [action] following the process in **~/desk/some-doc.md**.
 ```
 
 **Keep it brief:** Reference the main documentation for details.
@@ -77,7 +77,7 @@ I [action] following the process in **desk/some-doc.md**.
 ```markdown
 ## Quick Reference
 
-**Full process**: Read desk/some-doc.md for complete workflow, tables, and checklists.
+**Full process**: Read ~/desk/some-doc.md for complete workflow, tables, and checklists.
 
 **Output format**:
 ```markdown
@@ -142,30 +142,30 @@ I [action] following the process in **desk/some-doc.md**.
 ```yaml
 ---
 name: retro-process
-description: Session retrospective following desk/retro.md [feedback, session review, improvement, workflow, validation]
+description: Session retrospective following ~/desk/retro.md [feedback, session review, improvement, workflow, validation]
 ---
 
 ## What I do
 
-I run session retrospectives following the process in **desk/retro.md**.
+I run session retrospectives following the process in **~/desk/retro.md**.
 
 ## Quick Reference
 
-**Full process**: Read desk/retro.md for complete workflow, tables, and checklists.
+**Full process**: Read ~/desk/retro.md for complete workflow, tables, and checklists.
 
 **Output format (2 steps)**:
 ...
 ```
 
 **Why it's good:**
-- ✅ References `desk/retro.md` (single source of truth)
+- ✅ References `~/desk/retro.md` (single source of truth)
 - ✅ Concise (95 lines vs 304 lines in doc)
 - ✅ Includes output format template
 - ✅ Has tags for discovery
 
 ### ✅ Good Doc (comprehensive)
 
-**File:** `desk/retro.md` (310 lines)
+**File:** `~/desk/retro.md` (310 lines)
 
 - Complete process description
 - Detailed tables (skills locations, commands, files)
@@ -183,7 +183,7 @@ I run session retrospectives following the process in **desk/retro.md**.
 
 **Before:** `skills/retro-process/SKILL.md` (295 lines)
 
-- Duplicated entire process from `desk/retro.md`
+- Duplicated entire process from `~/desk/retro.md`
 - Duplicated tables
 - Duplicated examples
 - Duplicated checklists
@@ -194,7 +194,7 @@ I run session retrospectives following the process in **desk/retro.md**.
 - ❌ Harder to maintain (update in two places)
 - ❌ No benefit over just reading the doc
 
-**After:** Reduced to 95 lines by referencing `desk/retro.md`
+**After:** Reduced to 95 lines by referencing `~/desk/retro.md`
 
 ---
 
@@ -202,7 +202,7 @@ I run session retrospectives following the process in **desk/retro.md**.
 
 Before creating a new skill:
 
-- [ ] **Check if doc exists**: Is there a `desk/*.md` that describes this?
+- [ ] **Check if doc exists**: Is there a `~/desk/*.md` that describes this?
 - [ ] **Reference, don't duplicate**: Link to doc instead of copying content
 - [ ] **Keep it concise**: Target < 100 lines for most skills
 - [ ] **Add tags**: Include keywords in description brackets
@@ -215,7 +215,7 @@ Before creating a new skill:
 ## Maintenance
 
 **When updating documentation:**
-1. Update `desk/*.md` first (source of truth)
+1. Update `~/desk/*.md` first (source of truth)
 2. Review related skills to ensure references are still accurate
 3. Update skills only if quick reference needs changes
 

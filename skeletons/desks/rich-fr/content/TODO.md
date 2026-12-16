@@ -44,7 +44,7 @@ Les sections représentent des objectifs ou des thèmes.
 - ✅ Une sous-tâche à la fois (sauf si solutions identiques)
 - ✅ **Statut `(Terminé ✅)` = validé ET commité** (ne jamais marquer avant review + approval explicite)
 
-**Voir aussi :** `skill:todo-workflow` pour le protocole complet.
+**Voir aussi :** `AGENTS.md` section « Workflow Protocol » pour le protocole complet.
 
 ---
 

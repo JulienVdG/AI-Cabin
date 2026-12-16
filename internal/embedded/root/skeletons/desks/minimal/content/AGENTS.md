@@ -2,51 +2,44 @@
 
 ## General Principles
 
-- Be direct and go straight to the point.
-- Wait for explicit user questions before performing complex tasks.
-- Maintain consistency across responses: do not change file names, variable names, or structures without an explicit technical reason.
-- Prioritize code stability from one iteration to another.
-- Start of session: read project documentation (README.md, ARCHITECTURE.md, desk/*.md) to understand the project architecture and technical decisions.
-- Before starting any task: read `desk/TODO.md` to understand current task status and context, and check relevant skills.
+- Be direct.
+- Maintain consistency and code stability: renaming or restructuring without an explicit technical reason breaks both.
+- Start of session: read project documentation (README.md, ARCHITECTURE.md, ~/desk/*.md) and `~/desk/TODO.md` for current task status; check relevant skills before starting a task.
 
 ## Communication
 
 - Interaction language: follow the user's language.
-- Technical language (code, commits, documentation): English.
-- When in doubt: always choose English for technical content.
+- Technical content (code, commits, configuration, documentation): English; when in doubt, choose English.
 
 ## Coding Standards
 
-- All code, configuration files, and technical documentation must be in English.
 - Comments within the code must start with a capital letter and end with a period.
-- Code and comments must not reference internal specs. Describe the decision inline instead.
 - Run the formatter after each coding step, then before tests.
 
-## Workspace Constraints
+## Shared Workspace
 
-- All files must be in the workspace directories (e.g., `src/`, `desk/`).
-- The user must have read access for review at all times.
-- Never use `/tmp/` or directories outside the workspace.
+- The workspace is shared: the user sees your changes in real time and can edit the same files from their side.
+- All files live in the workspace directories (e.g., `src/`, `~/desk/`), where the user keeps read access for review.
+- Assume the user's changes are intentional: files can go stale under parallel edits, so re-read before editing and ask before overwriting anything unexpected.
 
 ## Git Protocol
 
 - Use the Semantic Commit format for all commit messages (e.g., `feat: add database migration for users`).
-- Commit messages must not end with a period.
-- One approval = one commit: each change requires explicit user approval before committing.
-- Never commit without explicit user approval ("OK" or "validated").
+- Commit subject lines must not end with a period.
+- One approval = one commit: never commit without explicit user approval ("OK" or "validated").
 
 ## Workflow
 
 - Plan before modifying: read the relevant files and propose a direction, then wait for validation before implementing.
-- Validate with tests after implementing, and pause for review before committing.
+- Validate with tests after implementing, then present the changes for review.
 - One change = one validation: after each significant action, pause and ask for direction.
-- If a test fails, stop and ask for guidance. Do not iterate alone on failures.
-- Track progress in `desk/TODO.md` (mark a task in progress when starting, done when complete).
+- A failing test is a decision point: stop and ask for guidance.
+- Track progress in `~/desk/TODO.md` (mark a task in progress when starting; done only after review and commit).
 
 ## Learning and Gotchas
 
 Append lessons learned and gotchas here as they are discovered during sessions.
-One short entry per lesson: the root cause and the solution.
+One short entry per lesson: a title/summary, its root cause, and the solution.
 
 | Lesson | Root cause | Solution |
 |--------|------------|----------|

@@ -23,7 +23,7 @@ Continuously improve the AI Agent's behavior based on actual session experience.
 - Step 6: Documentation
 - Step 7: Closing (TODO.md update + session title)
 
-**Also check:** `skill:task-closing` for proper closing ritual (Step 7 details)
+**Also check:** `AGENTS.md` ## Workflow Protocol, Step 7 (Closing) for the closing ritual.
 
 **Look for patterns:**
 - Repeated violations of workflow protocol
@@ -53,11 +53,11 @@ Continuously improve the AI Agent's behavior based on actual session experience.
 
 | Pattern type | Skill location | Write method |
 |--------------|----------------|--------------|
-| Global (universal) | `desk/skills/` | In-place (git diff review) |
+| Global (universal) | `~/desk/skills/` | In-place (git diff review) |
 | Technical (repo-specific) | `.agents/skills/` in project repo | In-place (git diff review) |
 
 **Examples:**
-- `skill:todo-workflow`, `skill:validation-checkpoint` → `desk/skills/`
+- `skill:retro-process`, `skill:interactive-rebase` → `~/desk/skills/`
 - Repo-specific skills → `.agents/skills/` in that project repo
 
 ## Skills Writing
@@ -72,7 +72,7 @@ For comprehensive guidelines on writing skills, see [skills-writing.md](skills-w
 
 **Example:**
 ```yaml
-description: Session retrospective following desk/retro.md [feedback, session review, improvement, workflow, validation]
+description: Session retrospective following ~/desk/retro.md [feedback, session review, improvement, workflow, validation]
 ```
 
 **🔁 After adding/updating/removing skills:**
@@ -82,7 +82,7 @@ Run the skill sync command for your AI tool, then restart the session.
 **Why:** Skills are loaded at startup. Without restarting, new or updated skills won't be available in the next session.
 
 **✅ Checklist for skill changes:**
-1. [ ] Create/update/delete skills in `desk/skills/`
+1. [ ] Create/update/delete skills in `~/desk/skills/`
 2. [ ] Commit the changes
 3. [ ] Run skill sync command (tool-specific)
 4. [ ] **RESTART SESSION** (Docker or direct)
@@ -96,23 +96,23 @@ Run the skill sync command for your AI tool, then restart the session.
 
 **Three levels of improvements:**
 
-#### 3.1. Agent Instructions (`desk/AGENTS.md` - WRITABLE)
+#### 3.1. Agent Instructions (`~/desk/AGENTS.md` - WRITABLE)
 
 **Direct modification:**
-1. Edit `desk/AGENTS.md` directly
+1. Edit `~/desk/AGENTS.md` directly
    **DO NOT commit** - user reviews with `git diff`
 2. **User action**: `git diff` to review changes
 3. `git commit` with semantic message (after user approval)
 4. **User action**: Run `cabin task prepare` to regenerate `~/.config/opencode/AGENTS.md` (read by opencode at startup)
 
-#### 3.2. Skills (`desk/skills/` - WRITABLE)
+#### 3.2. Skills (`~/desk/skills/` - WRITABLE)
 
 **System skills location:**
-- Universal workflow skills: `desk/skills/` (e.g., `todo-workflow`, `retro-process`)
+- Universal workflow skills: `~/desk/skills/` (e.g., `retro-process`)
 - Project-specific skills: `.agents/skills/` in that project repo
 
 **In-place modification:**
-1. Edit `desk/skills/*/SKILL.md` directly
+1. Edit `~/desk/skills/*/SKILL.md` directly
    **DO NOT commit** - user reviews with `git diff`
 2. **User action**: `git diff` to review changes
 3. `git commit` with semantic message (after user approval)
@@ -121,24 +121,24 @@ Run the skill sync command for your AI tool, then restart the session.
 **🔁 After skill changes:**
 - Skills are loaded at startup. Without restarting, new or updated skills won't be available.
 - **Checklist:**
-  1. [ ] Create/update/delete skills in `desk/skills/`
+  1. [ ] Create/update/delete skills in `~/desk/skills/`
   2. [ ] Commit the changes
   3. [ ] **RESTART CABIN** (Docker container)
   4. [ ] Verify in next session that skills are discovered
 
-#### 3.3. Project Documentation (`desk/*.md` - WRITABLE)
+#### 3.3. Project Documentation (`~/desk/*.md` - WRITABLE)
 
 **For technical decisions:**
 - Check if relevant documentation has been updated for projects worked on this session:
   - `README.md`, `ARCHITECTURE.md` in project repos
-  - `desk/{project-name}.md` (e.g., `desk/ai-cabin.md`)
+  - `~/desk/{project-name}.md` (e.g., `~/desk/ai-cabin.md`)
 - Propose updates to documentation
 - Document patterns discovered
 - **DO NOT commit** - user reviews with `git diff`
 
 **Note:** Documentation should ideally be updated before this step (during task closing). The retro is a good time to catch anything that was missed.
 
-**Reference:** See `skill:task-closing` for detailed closing process (Steps 1-7).
+**Reference:** See `AGENTS.md` ## Workflow Protocol (Steps 1-7) for the closing process.
 
 ## Example Session
 
@@ -165,10 +165,10 @@ AI: "Here's my analysis:
 3. Clarify acceptable pattern: write→test→validate (not write→test→fix→test→...)
 
 🧠 **Skills identified:**
-- **Update**: `debug-go` - Add validation checkpoint rules
+- **Update**: `retro-process` - Add the validation checkpoint rules
 - **New**: `tdd-snapshots` - DOM exploration tests with YAML
 
-📚 **Architecture updates** (project documentation (README.md, ARCHITECTURE.md, desk/*.md)):
+📚 **Architecture updates** (project documentation (README.md, ARCHITECTURE.md, ~/desk/*.md)):
 - Document validator package API
 - Add TDD workflow section
 
@@ -189,7 +189,7 @@ User:
 - Runs `cabin task prepare` to regenerate AGENTS.md
 - Git diff skills → commits
 - Restarts cabin for new skills to load
-- Commits project documentation (README.md, ARCHITECTURE.md, desk/*.md) changes
+- Commits project documentation (README.md, ARCHITECTURE.md, ~/desk/*.md) changes
 ```
 
 ## Benefits
@@ -210,20 +210,18 @@ User:
 
 | Document | Purpose | Update when |
 |----------|---------|-------------|
-| `desk/DEVELOPMENT.md` | Dev workflow, debugging, tools, Makefile patterns | New tools, debugging lessons, build patterns |
-| `desk/TODO.md` | Task tracking | Start/end of tasks, bug discoveries |
-| `desk/retro.md` | Session retro process (this file) | Process improvements only |
-| Project docs | `README.md`, `ARCHITECTURE.md`, `desk/*.md` | Project-specific decisions |
+| `~/desk/TODO.md` | Task tracking | Start/end of tasks, bug discoveries |
+| `~/desk/retro.md` | Session retro process (this file) | Process improvements only |
+| Project docs | `README.md`, `ARCHITECTURE.md`, `~/desk/*.md` | Project-specific decisions |
 
 ### End of Session Checklist
 
 Before closing a session, review:
-- [ ] Project documentation updated? (README.md, ARCHITECTURE.md, desk/*.md)
-- [ ] New tools created? → Add to `desk/DEVELOPMENT.md`
+- [ ] Project documentation updated? (README.md, ARCHITECTURE.md, ~/desk/*.md)
 - [ ] Complex features? → Update feature-specific docs
-- [ ] Task status changes? → Update `desk/TODO.md`
-- [ ] Process improvements? → Update `desk/retro.md` (this file)
+- [ ] Task status changes? → Update `~/desk/TODO.md`
+- [ ] Process improvements? → Update `~/desk/retro.md` (this file)
 - [ ] **AGENTS.md modified?** → Remind user to run `cabin task prepare`
 - [ ] **Skills modified?** → Remind user to restart cabin
-- [ ] **Session title proposed?** → See `skill:task-closing` Step 6
+- [ ] **Session title proposed?** → See `AGENTS.md` ## Workflow Protocol, Step 7 (Closing)
 - [ ] **Workflow Protocol followed?** → Check `AGENTS.md` ## Workflow Protocol (7 steps)

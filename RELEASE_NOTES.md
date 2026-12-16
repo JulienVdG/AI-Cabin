@@ -10,6 +10,13 @@ release time.
 
 ## Unreleased
 
+- **Desk skeletons slimmed down.**
+  The shipped desk skeletons were rewritten on a single rule: the full document is the common human/LLM reference, and skills only point to it.
+  The embedded `minimal` desk (the `cabin setup` default) deduplicates its AGENTS.md and reduces the retro-process skill to a pointer to `retro.md`.
+  The `rich-fr` and `rich-en` skeletons lose their DEVELOPMENT.md (absorbed by AGENTS.md) and six standalone skills (design protocol, Makefile awareness, proactive reading, semantic commit, task closing, workflow protocol) whose rules now live in AGENTS.md.
+  The remaining skills reference the docs instead of duplicating them, and the `~/desk` invariant is applied throughout.
+  The rewrite follows the writing-for-agents principles (single source of truth, progressive disclosure).
+
 ## v1.8.0
 
 ### Changes

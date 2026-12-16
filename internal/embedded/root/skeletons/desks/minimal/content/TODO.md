@@ -18,4 +18,4 @@ Tasks are grouped under ### sections (themes or objectives).
 
 ## Active
 
-- [ ] (TODO 🚩) Add tasks here.
+- [ ] **Add your first task** (TODO 🚩): one-line description.

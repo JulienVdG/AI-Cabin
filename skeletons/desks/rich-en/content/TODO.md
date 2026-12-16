@@ -44,7 +44,7 @@ Sections represent objectives or themes.
 - ✅ One subtask at a time (unless solutions are identical)
 - ✅ **Status `(Done ✅)` = validated AND committed** (never mark before review + explicit approval)
 
-**See also:** `skill:todo-workflow` for the full protocol.
+**See also:** `AGENTS.md` section "Workflow Protocol" for the full protocol.
 
 ---
 
