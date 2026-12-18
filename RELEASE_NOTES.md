@@ -1,14 +1,8 @@
 # Release Notes
 
-Changes accumulated since the last release. Published as a versioned section at
-the next release. Until then, items live under **Unreleased**.
+## v1.9.0
 
-A **breaking change** is one that requires action from an existing user before
-they can keep using AI-Cabin as before (migration step, removed command, changed
-format). Add it here as soon as it lands so the upgrade guide is ready at
-release time.
-
-## Unreleased
+### Changes
 
 - **Desk skeletons slimmed down.**
   The shipped desk skeletons were rewritten on a single rule: the full document is the common human/LLM reference, and skills only point to it.
